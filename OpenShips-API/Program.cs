@@ -134,15 +134,6 @@ using (var scope = app.Services.CreateScope())
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint(
-            "/openapi/v1.json",
-            "v1");
-    });
-    
     app.UseCors("Development");
 }
 
@@ -188,6 +179,17 @@ if (args.Contains("--import-ports"))
 // HTTP pipeline
 // -----------------------------------------------------------------------------
 
+if (builder.Configuration.GetValue<bool>("OpenApi:Enabled"))
+{
+    app.MapOpenApi();
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/openapi/v1.json",
+            "v1");
+    });
+}
 
 
 if (!app.Environment.IsDevelopment())
