@@ -231,7 +231,8 @@ public class VesselPositionController(AppDbContext db, AisMapper mapper, ILogger
             .Select(g => new
             {
                 Min = g.Min(x => x.EventTimestamp),
-                Max = g.Max(x => x.EventTimestamp)
+                Max = g.Max(x => x.EventTimestamp),
+                Count = g.Count()
             })
             .FirstOrDefaultAsync();
 
@@ -247,10 +248,10 @@ public class VesselPositionController(AppDbContext db, AisMapper mapper, ILogger
             Data = new VesselTrackTimeframeResponse
             {
                 Mmsi = mmsi,
+                Count = minMax.Count,
                 FirstPositionTimestamp = minMax.Min,
                 LastestPositionTimestamp = minMax.Max
             }
         };
     }
-    
 }

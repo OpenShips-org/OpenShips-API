@@ -48,7 +48,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Private", policy =>
     {
         policy
-            .WithOrigins("https://my-website.example")
+            .WithOrigins("https://api.openships.de", "https://openships.de")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -104,11 +104,11 @@ if (!noAis)
     builder.Services.AddSingleton<IAisMessageHandler, AShipStaticData>();
 
     // Pelyr handlers
-    builder.Services.AddSingleton<IAisMessageHandler, PositionHandler>();
+    // builder.Services.AddSingleton<IAisMessageHandler, PositionHandler>();
 
     // Workers
     builder.Services.AddHostedService<AisStreamWorker>();
-    builder.Services.AddHostedService<PelyrStreamWorker>();
+    // builder.Services.AddHostedService<PelyrStreamWorker>();
     builder.Services.AddHostedService<MessageCountLogger>();
     builder.Services.AddHostedService<DestinationWorker>();
     builder.Services.AddHostedService<AisEventWorker>();
